@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Perplexity AI — Intelligent Assistant">
+    <title>Perplexity AI</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <!-- ========== SIDEBAR ========== -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar__top">
+            <div class="sidebar__brand">
+                <button class="sidebar__toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+                    <i class="ph ph-sidebar-simple"></i>
+                </button>
+                <span class="sidebar__logo">perplexity</span>
+            </div>
+
+            <button class="btn-new-chat" id="btn-new-chat">
+                <i class="ph ph-plus"></i>
+                <span>New Chat</span>
+            </button>
+        </div>
+
+        <div class="sidebar__history">
+            <h3 class="sidebar__history-title">
+                <i class="ph ph-clock-counter-clockwise"></i>
+                Chat History
+            </h3>
+            <div class="sidebar__history-list" id="history-list">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <div class="sidebar__bottom">
+            <button class="btn-clear-all" id="btn-clear-all">
+                <i class="ph ph-trash"></i>
+                <span>Clear All History</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ========== SIDEBAR OVERLAY (mobile) ========== -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- ========== MAIN ========== -->
+    <main class="main" id="main">
+
+        <!-- Top bar -->
+        <header class="topbar">
+            <button class="topbar__menu" id="topbar-menu" aria-label="Open sidebar">
+                <i class="ph ph-list"></i>
+            </button>
+            <span class="topbar__title" id="topbar-title">New Chat</span>
+            <div class="topbar__spacer"></div>
+        </header>
+
+        <!-- HOME VIEW -->
+        <div class="home-view" id="home-view">
+            <div class="home-content">
+                <h1 class="home-brand">perplexity</h1>
+                <p class="home-subtitle">Ask anything. Get brilliant answers.</p>
+
+                <div class="home-search">
+                    <form id="search-form" class="search-box">
+                        <div class="file-badge" id="file-badge-home" style="display:none;">
+                            <i class="ph ph-file-pdf file-badge__icon"></i>
+                            <span class="file-badge__name"></span>
+                            <button type="button" class="file-badge__remove" aria-label="Remove file"><i class="ph ph-x"></i></button>
+                        </div>
+                        <textarea
+                            id="search-input"
+                            class="search-box__input"
+                            placeholder="Ask anything..."
+                            rows="1"
+                        ></textarea>
+                        <div class="search-box__actions">
+                            <button type="button" class="btn-attach" id="home-attach-btn" aria-label="Attach PDF">
+                                <i class="ph ph-paperclip"></i>
+                            </button>
+                            <button type="button" class="btn-voice" id="home-voice-btn" aria-label="Voice input">
+                                <i class="ph ph-microphone"></i>
+                            </button>
+                            <button type="submit" class="btn-send" aria-label="Send">
+                                <i class="ph ph-arrow-right"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="home-suggestions">
+                    <button class="suggestion-chip"><i class="ph ph-code"></i> Create a prototype</button>
+                    <button class="suggestion-chip"><i class="ph ph-lightbulb"></i> Help me learn</button>
+                    <button class="suggestion-chip"><i class="ph ph-briefcase"></i> Build a business</button>
+                    <button class="suggestion-chip"><i class="ph ph-math-operations"></i> Solve an equation</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- CHAT VIEW -->
+        <div class="chat-view" id="chat-view" style="display:none;">
+            <div class="chat-messages" id="chat-messages"></div>
+
+            <div class="chat-input-bar">
+                <form id="chat-form" class="chat-input-box">
+                    <div class="file-badge" id="file-badge-chat" style="display:none;">
+                        <i class="ph ph-file-pdf file-badge__icon"></i>
+                        <span class="file-badge__name"></span>
+                        <button type="button" class="file-badge__remove" aria-label="Remove file"><i class="ph ph-x"></i></button>
+                    </div>
+                    <textarea
+                        id="chat-input"
+                        class="chat-input-box__input"
+                        placeholder="Ask a follow-up..."
+                        rows="1"
+                    ></textarea>
+                    <div class="chat-input-box__actions">
+                        <button type="button" class="btn-attach" id="chat-attach-btn" aria-label="Attach PDF">
+                            <i class="ph ph-paperclip"></i>
+                        </button>
+                        <button type="button" class="btn-voice" id="chat-voice-btn" aria-label="Voice input">
+                            <i class="ph ph-microphone"></i>
+                        </button>
+                        <button type="submit" class="btn-send" aria-label="Send">
+                            <i class="ph ph-arrow-right"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- ========== FILE UPLOAD ========== -->
+    <input type="file" id="global-file-upload" accept="application/pdf" style="display:none;">
+
+    <!-- ========== TOAST CONTAINER ========== -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- ========== CONFIRM MODAL ========== -->
+    <div class="modal-overlay" id="confirm-modal" style="display:none;">
+        <div class="modal-card">
+            <div class="modal-card__icon">
+                <i class="ph ph-warning-circle"></i>
+            </div>
+            <h3 class="modal-card__title">Clear All History?</h3>
+            <p class="modal-card__desc">This will permanently delete all saved conversations. This action cannot be undone.</p>
+            <div class="modal-card__actions">
+                <button class="modal-btn modal-btn--cancel" id="modal-cancel">Cancel</button>
+                <button class="modal-btn modal-btn--danger" id="modal-confirm">Delete All</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
